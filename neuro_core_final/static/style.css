@@ -1,0 +1,221 @@
+/* --- 1. YOUR ORIGINAL STYLES (No Changes Here) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #FDFBF0; /* Mild Cream Colour */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow-x: hidden; /* Changed to overflow-x to allow scrolling in dashboard */
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Heading Animation */
+.main-title {
+    font-size: 4rem;
+    color: #2C3E50;
+    font-weight: 600;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeInUp 1.2s ease-out forwards;
+}
+
+.subtitle {
+    color: #7F8C8D;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeIn 2s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+/* Login Cards Layout */
+.login-selection {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease-out forwards;
+    animation-delay: 1s;
+}
+
+.card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #F0EDE0;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #34495E;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #95A5A6;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* Button Styling */
+.btn {
+    background-color: #2C3E50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #1A252F;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- 2. UPDATED STYLES (For Dashboard & Registration) --- */
+
+/* Cream Background utility for new pages */
+.cream-bg { 
+    background-color: #FDFBF0; 
+    display: block; /* Override flex for scrollable pages */
+    height: auto;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* Navbar */
+.navbar { margin-bottom: 30px; }
+
+/* Form Styles */
+.form-container { 
+    max-width: 450px; 
+    margin: 40px auto; 
+    background: white; 
+    padding: 40px; 
+    border-radius: 20px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+}
+.reg-form input, .reg-form select { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 12px 0; 
+    border: 1px solid #eee; 
+    border-radius: 12px; 
+    background-color: #fafafa;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Dashboard Layout */
+.dashboard-container { 
+    max-width: 850px; 
+    margin: 0 auto; 
+    text-align: center; 
+}
+
+/* Progress Bar Updates */
+.progress-container { margin: 30px 0; background: white; padding: 20px; border-radius: 15px; }
+.progress-bar { 
+    width: 100%; 
+    background: #f0f0f0; 
+    height: 12px; 
+    border-radius: 10px; 
+    margin-top: 10px; 
+    overflow: hidden; 
+}
+#progress-fill { 
+    background: linear-gradient(90deg, #2ecc71, #27ae60); 
+    height: 100%; 
+    transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+/* Task List Updates */
+.task-list { margin: 40px 0; text-align: left; }
+.task-card { 
+    background: white; 
+    padding: 20px 30px; 
+    border-radius: 18px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 15px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    border: 1px solid #f9f9f9;
+}
+.task-btn { 
+    padding: 10px 20px; 
+    border-radius: 12px; 
+    border: none; 
+    background: #3498db; 
+    color: white; 
+    cursor: pointer; 
+    font-weight: 500;
+    transition: 0.3s;
+}
+.task-btn.done { background: #e0e0e0; color: #7f8c8d; cursor: default; }
+
+/* Quick Access Grid */
+.quick-access { margin-top: 50px; }
+.quick-grid { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 20px; 
+    margin-top: 25px; 
+}
+.q-btn { 
+    padding: 30px 20px; 
+    border: none; 
+    border-radius: 20px; 
+    background: #ffffff; 
+    color: #2C3E50; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    border: 1px solid #f0f0f0;
+}
+.q-btn:hover { 
+    background: #2C3E50; 
+    color: white; 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}

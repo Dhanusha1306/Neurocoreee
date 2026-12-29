@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caregiver Dashboard - NeuroCore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #034f84, #056db3);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar h1 { font-size: 1.8rem; }
+        
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .logout-btn:hover { background: #c0392b; transform: scale(1.05); }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+        
+        .header { margin-bottom: 40px; }
+        .header h2 { font-size: 2rem; color: #034f84; margin-bottom: 10px; }
+        .header p { color: #7f8c8d; font-size: 1.05rem; }
+        
+        .individuals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .individual-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid #3498db;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .individual-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .individual-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .individual-info h3 { color: #2c3e50; font-size: 1.3rem; margin-bottom: 5px; }
+        .individual-info p { color: #7f8c8d; font-size: 0.9rem; }
+        
+        .disorder-badge {
+            background: #e3f2fd;
+            color: #0288d1;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .activity-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-number { font-size: 1.5rem; font-weight: 700; color: #034f84; }
+        .stat-label { font-size: 0.8rem; color: #7f8c8d; margin-top: 5px; }
+        
+        .view-btn {
+            width: 100%;
+            background: #034f84;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .view-btn:hover { background: #056db3; }
+        
+        .unassigned-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 2px dashed #bdc3c7;
+        }
+        
+        .unassigned-section h3 {
+            color: #2c3e50;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        .unassigned-section p {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+        
+        .unassigned-card {
+            border-top-color: #f39c12;
+            background: linear-gradient(135deg, #fff3cd, #ffffff);
+        }
+        
+        .claim-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .claim-btn:hover {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            transform: scale(1.02);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active { display: flex; }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .modal-header h2 { color: #034f84; font-size: 1.8rem; }
+        
+        .close-btn {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #95a5a6;
+            transition: 0.3s;
+        }
+        
+        .close-btn:hover { color: #2c3e50; }
+        
+        .activities-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .activity-type {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .activity-type.quiz { background: #27ae60; }
+        .activity-type.video { background: #e67e22; }
+        .activity-type.chat { background: #9b59b6; }
+        .activity-type.other { background: #95a5a6; }
+        
+        .activity-details {
+            color: #2c3e50;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .activity-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .score-badge {
+            background: #27ae60;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #95a5a6;
+        }
+        
+        .empty-state p { font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h1>👨‍⚕️ Caregiver Dashboard</h1>
+    <div>
+        <span style="margin-right: 20px;">Welcome, <strong>{{ session.caregiver_name }}</strong></span>
+        <form method="GET" action="/logout" style="display:inline;">
+            <button class="logout-btn" type="button" onclick="location.href='/'">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h2>📊 Activity Monitor</h2>
+        <p>Track all activities of individuals under your care</p>
+    </div>
+    
+    {% if individuals %}
+    <div class="individuals-grid">
+        {% for individual in individuals %}
+        <div class="individual-card" onclick="openActivityModal({{ individual.id }}, '{{ individual.name }}')">
+            <div class="individual-header">
+                <div class="individual-info">
+                    <h3>{{ individual.name }}</h3>
+                    <p>Registered: {{ individual.registered_at.strftime('%d %b %Y') }}</p>
+                </div>
+                <span class="disorder-badge">{{ individual.disorder_type or 'N/A' }}</span>
+            </div>
+            
+            <div class="activity-summary">
+                <div class="stat-box">
+                    <div class="stat-number">{{ activities_data[individual.id]|length }}</div>
+                    <div class="stat-label">Total Activities</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">
+                        {% set quiz_count = activities_data[individual.id]|selectattr('activity_type', 'equalto', 'Quiz')|list|length %}
+                        {{ quiz_count }}
+                    </div>
+                    <div class="stat-label">Quizzes Done</div>
+                </div>
+            </div>
+            
+            <button class="view-btn">View Full Activity →</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>📋 No individuals registered yet</p>
+    </div>
+    {% endif %}
+    
+    {% if unassigned_individuals %}
+    <div class="unassigned-section">
+        <h3>👥 Available Individuals</h3>
+        <p>These individuals have registered but are not yet linked to a caregiver. Click "Claim" to add them to your care.</p>
+        
+        <div class="individuals-grid">
+            {% for individual in unassigned_individuals %}
+            <div class="individual-card unassigned-card">
+                <div class="individual-header">
+                    <div class="individual-info">
+                        <h3>{{ individual.name }}</h3>
+                        <p>Registered: {{ individual.registered_at.strftime('%d %b %Y') }}</p>
+                    </div>
+                    <span class="disorder-badge">{{ individual.disorder_type or 'N/A' }}</span>
+                </div>
+                
+                <div class="activity-summary">
+                    <div class="stat-box">
+                        <div class="stat-number">{{ activities_data.get(individual.id, [])|length }}</div>
+                        <div class="stat-label">Activities</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Quizzes</div>
+                    </div>
+                </div>
+                
+                <form method="POST" action="{{ url_for('claim_individual', individual_id=individual.id) }}" style="margin-top: 15px;">
+                    <button type="submit" class="claim-btn">Claim Individual</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Activity Modal -->
+<div id="activityModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Activity Log</h2>
+            <span class="close-btn" onclick="closeActivityModal()">&times;</span>
+        </div>
+        
+        <ul class="activities-list" id="activitiesList">
+            <li class="empty-state"><p>Loading activities...</p></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function openActivityModal(individualId, name) {
+        document.getElementById('modalTitle').textContent = `📊 ${name}'s Activity Log`;
+        
+        // Find activities for this individual
+        const allActivities = {
+            {% for individual_id, activities in activities_data.items() %}
+            // individual_id-ai quote-kulla (" ") potta thaan JS-la error varathu
+            "{{ individual_id }}": [
+                {% for activity in activities %}
+                {
+                    type: '{{ activity.activity_type }}',
+                    details: '{{ activity.details|replace("'", "\\'") }}', // Details-la (') symbol iruntha error varum, athai fix panniyachu
+                    score: {{ activity.score if activity.score is not none else 'null' }},
+                    duration: {{ activity.duration_minutes if activity.duration_minutes is not none else 'null' }},
+                    timestamp: '{{ activity.timestamp.strftime('%d %b %Y %H:%M') }}'
+                }{{ "," if not loop.last else "" }}
+                {% endfor %}
+            ]{{ "," if not loop.last else "" }}
+            {% endfor %}
+        };
+        
+        // individualId-ai string-ah mathi search panna safe-ah irukkum
+        const activities = allActivities[String(individualId)] || [];
+        const activitiesList = document.getElementById('activitiesList');
+        
+        if (activities.length === 0) {
+            activitiesList.innerHTML = '<li class="empty-state"><p>No activities yet</p></li>';
+        } else {
+            activitiesList.innerHTML = activities.map(activity => `
+                <li class="activity-item">
+                    <span class="activity-type ${activity.type.toLowerCase()}">${activity.type}</span>
+                    <div class="activity-details">${activity.details || 'Activity recorded'}</div>
+                    <div class="activity-meta">
+                        <span>⏰ ${activity.timestamp}</span>
+                        ${activity.score !== null ? `<span class="score-badge">Score: ${activity.score}%</span>` : ''}
+                        ${activity.duration ? `<span>⏱️ ${activity.duration} mins</span>` : ''}
+                    </div>
+                </li>
+            `).join('');
+        }
+        
+        document.getElementById('activityModal').classList.add('active');
+    }
+    
+    function closeActivityModal() {
+        document.getElementById('activityModal').classList.remove('active');
+    }
+    
+    window.onclick = function(event) {
+        const modal = document.getElementById('activityModal');
+        if (event.target === modal) {
+            closeActivityModal();
+        }
+    }
+</script>
+
+</body>
+</html>

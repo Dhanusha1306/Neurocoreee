@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NeuroCore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfaf2; /* Mild Cream */
+            display: flex; justify-content: center; align-items: center; height: 100vh;
+        }
+        .login-card {
+            background: white; padding: 45px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 100%; max-width: 400px; text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+        h2 { color: #034f84; margin-bottom: 25px; font-weight: 600; }
+        .input-group { text-align: left; margin-bottom: 20px; }
+        .input-group label { display: block; color: #034f84; font-size: 0.9rem; margin-bottom: 8px; font-weight: 600; }
+        input {
+            width: 100%; padding: 12px; border: 2px solid #ecf0f1;
+            border-radius: 12px; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: #034f84; }
+        .btn {
+            width: 100%; padding: 15px; background: #034f84; color: white;
+            border: none; border-radius: 12px; font-weight: 600; cursor: pointer;
+            transition: 0.4s; font-size: 1rem;
+        }
+        .btn:hover { background: #02365a; transform: scale(1.02); }
+        p { margin-top: 20px; color: #7f8c8d; font-size: 0.9rem; }
+        a { color: #034f84; text-decoration: none; font-weight: 600; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        
+
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div style="font-size: 3rem; margin-bottom: 10px;">🧠</div>
+        <h2>Welcome Back</h2>
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label>Email Address / Name</label>
+                <input type="text" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn">Login & Access Website</button>
+        </form>
+        <p>New user? <a href="/register_individual">Register here</a></p>
+    </div>
+
+    <button class="logout-back-btn" onclick="goToLogin()">
+    <span>🚪</span> Logout
+</button>
+
+</body>
+</html>

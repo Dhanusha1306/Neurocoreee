@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join NeuroCore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Unga original styles - No changes here */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top right, #e8f4ff, #ffffff 60%),
+                        radial-gradient(circle at bottom left, #f0f7ff, #ffffff 60%);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; padding: 30px 20px;
+        }
+
+        .card {
+            background: white; width: 100%; max-width: 520px;
+            padding: 45px 50px; border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(3,79,132,0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+
+        .logo { text-align: center; margin-bottom: 30px; }
+        .logo span { font-size: 2.5rem; }
+        .logo h1 { font-size: 1.6rem; color: #034f84; font-weight: 700; margin-top: 5px; }
+        .logo p { color: #7f8c8d; font-size: 0.85rem; margin-top: 4px; }
+
+        .tabs { display: flex; background: #f1f5f9; border-radius: 15px; padding: 5px; margin-bottom: 30px; }
+        .tab-btn {
+            flex: 1; padding: 11px; border: none; background: transparent;
+            border-radius: 11px; font-family: 'Poppins', sans-serif; font-weight: 600;
+            font-size: 0.88rem; cursor: pointer; transition: 0.3s; color: #7f8c8d;
+        }
+        .tab-btn.active { background: white; color: #034f84; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 7px; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 13px 16px; border: 2px solid #e8f0fe;
+            border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+            outline: none; transition: 0.3s; background: #fafbff; color: #2c3e50;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #034f84; background: white;
+            box-shadow: 0 0 0 4px rgba(3,79,132,0.08);
+        }
+
+        /* Puthu fields-kaka row layout */
+        .form-row { display: flex; gap: 15px; }
+        .form-row .form-group { flex: 1; }
+
+        .submit-btn {
+            width: 100%; padding: 15px; border: none; border-radius: 14px;
+            background: linear-gradient(135deg, #034f84, #056db3);
+            color: white; font-family: 'Poppins', sans-serif; font-weight: 700;
+            font-size: 1rem; cursor: pointer; margin-top: 8px; transition: 0.4s;
+            box-shadow: 0 8px 20px rgba(3,79,132,0.25);
+        }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(3,79,132,0.35); }
+
+        .back-link { text-align: center; margin-top: 18px; }
+        .back-link a { color: #034f84; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+        .back-link a:hover { text-decoration: underline; }
+
+        .divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; }
+        .divider hr { flex: 1; border: none; border-top: 1px solid #e8f0fe; }
+        .divider span { color: #95a5a6; font-size: 0.8rem; }
+
+        .caregiver-link-btn {
+            display: block; width: 100%; padding: 13px; border-radius: 12px;
+            border: 2px solid #034f84; color: #034f84; background: white;
+            text-align: center; font-family: 'Poppins', sans-serif; font-weight: 700;
+            font-size: 0.9rem; text-decoration: none; transition: 0.3s;
+        }
+        .caregiver-link-btn:hover { background: #034f84; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo">
+        <span>🧠</span>
+        <h1>Join NeuroCore</h1>
+        <p>Your personalized neuro support platform</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('register')">📝 Register</button>
+        <button class="tab-btn" onclick="switchTab('login')">🔑 Login</button>
+    </div>
+
+    <div class="panel active" id="panel-register">
+        <form method="POST" action="/register_individual" id="regForm">
+            <div class="form-group">
+                <label>👤 Full Name</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>🆔 User ID Name</label>
+                <input type="text" name="userid" placeholder="Create a unique ID name" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>🎂 Age</label>
+                    <input type="number" name="age" placeholder="Age" required>
+                </div>
+                <div class="form-group">
+                    <label>⚧️ Gender</label>
+                    <select name="gender" required>
+                        <option value="">Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>📱 Mobile Number</label>
+                <input type="tel" name="mobile" placeholder="Enter mobile number" required>
+            </div>
+
+            <div class="form-group">
+                <label>🔐 Password</label>
+                <input type="password" name="password" placeholder="Create a password" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Register & Continue ➔</button>
+        </form>
+
+        <div class="divider"><hr><span>or</span><hr></div>
+        <a href="/caregiver_login" class="caregiver-link-btn">👨‍⚕️ I'm a Caregiver</a>
+    </div>
+
+    <div class="panel" id="panel-login">
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label>🆔 User ID Name</label>
+                <input type="text" name="userid" placeholder="Enter your User ID name" required>
+            </div>
+            <div class="form-group">
+                <label>🔐 Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="submit-btn">Login & Access Hub ➔</button>
+        </form>
+
+        <div class="divider"><hr><span>or</span><hr></div>
+        <a href="/caregiver_login" class="caregiver-link-btn">👨‍⚕️ Caregiver Login</a>
+    </div>
+
+    <div class="back-link">
+        <a href="/">← Back to Home</a>
+    </div>
+</div>
+
+<script>
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', (tab === 'register' && i === 0) || (tab === 'login' && i === 1));
+        });
+        document.getElementById('panel-register').classList.toggle('active', tab === 'register');
+        document.getElementById('panel-login').classList.toggle('active', tab === 'login');
+    }
+</script>
+</body>
+</html>

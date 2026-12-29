@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroCore - Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- UNGA ORIGINAL CSS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fdfaf2;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; animation: blobFloat 8s ease-in-out infinite alternate; }
+        .blob1 { width: 400px; height: 400px; background: #034f84; top: -100px; left: -100px; }
+        .blob2 { width: 300px; height: 300px; background: #4facfe; bottom: -80px; right: -80px; animation-delay: 2s; }
+        .blob3 { width: 200px; height: 200px; background: #a18cd1; top: 50%; left: 50%; animation-delay: 4s; }
+        @keyframes blobFloat { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,-30px) scale(1.1); } }
+        .container { text-align: center; z-index: 10; position: relative; }
+        .logo-icon { font-size: 4rem; margin-bottom: 10px; animation: pulse 3s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .hero-text {
+            font-size: 5.5rem; font-weight: 800; letter-spacing: 8px;
+            color: #034f84; text-transform: uppercase;
+            animation: textGlow 2.5s ease-in-out infinite alternate;
+            margin-bottom: 10px; line-height: 1;
+        }
+        .sub-text { font-size: 1.1rem; color: #5d6d7e; margin-bottom: 40px; letter-spacing: 2px; opacity: 0; animation: fadeIn 2s forwards 1s; }
+        .features { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 45px; opacity: 0; animation: fadeIn 2s forwards 1.5s; }
+        .feature-pill { background: rgba(3,79,132,0.07); color: #034f84; padding: 6px 18px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; }
+        .start-btn {
+            padding: 20px 70px; font-size: 1.2rem; font-weight: 700;
+            color: white; background: linear-gradient(135deg, #034f84, #056db3);
+            border: none; border-radius: 50px; cursor: pointer;
+            transition: 0.4s ease; box-shadow: 0 10px 30px rgba(3,79,132,0.3);
+            opacity: 0; animation: fadeIn 2s forwards 2s; letter-spacing: 1px;
+        }
+        .start-btn:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 15px 40px rgba(3,79,132,0.4); }
+        
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(3,79,132,0.15); backdrop-filter: blur(8px); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-overlay.active { display: flex; }
+        .modal-card {
+            background: white; border-radius: 30px; padding: 50px 60px;
+            box-shadow: 0 30px 80px rgba(3,79,132,0.2); text-align: center;
+            max-width: 420px; width: 90%;
+            animation: modalIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+        }
+        @keyframes modalIn { from { transform: scale(0.8) translateY(30px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+        .modal-card h2 { color: #034f84; font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .modal-card p { color: #7f8c8d; font-size: 0.9rem; margin-bottom: 35px; }
+        .login-options { display: flex; flex-direction: column; gap: 15px; }
+        .login-option-btn {
+            display: flex; align-items: center; gap: 15px; padding: 18px 25px;
+            border-radius: 18px; border: 2px solid #ecf0f1; background: white;
+            cursor: pointer; transition: 0.3s ease; text-decoration: none;
+            color: #2c3e50; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1rem;
+        }
+        .login-option-btn.user { border-color: #4facfe; }
+        .login-option-btn.user:hover { background: linear-gradient(135deg,#4facfe,#00c6ff); color: white; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(79,172,254,0.35); }
+        .login-option-btn.caregiver { border-color: #034f84; }
+        .login-option-btn.caregiver:hover { background: linear-gradient(135deg,#034f84,#056db3); color: white; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(3,79,132,0.35); }
+        .login-option-icon { font-size: 2rem; width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .login-option-btn.user .login-option-icon { background: #e0f4ff; }
+        .login-option-btn.caregiver .login-option-icon { background: #e8f4ff; }
+        .login-option-btn:hover .login-option-icon { background: rgba(255,255,255,0.2); }
+        .login-option-text { text-align: left; }
+        .login-option-text span { display: block; font-size: 0.75rem; font-weight: 400; color: #95a5a6; margin-top: 2px; }
+        .login-option-btn:hover .login-option-text span { color: rgba(255,255,255,0.8); }
+        .modal-close { margin-top: 25px; background: none; border: none; color: #95a5a6; font-size: 0.85rem; cursor: pointer; font-family: 'Poppins', sans-serif; transition: 0.3s; }
+        .modal-close:hover { color: #034f84; }
+        @keyframes textGlow {
+            from { text-shadow: 0 0 5px rgba(3,79,132,0.1); }
+            to { text-shadow: 0 0 20px rgba(3,79,132,0.4), 0 0 40px rgba(3,79,132,0.2); }
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* --- GLASS BUTTON (Fixed Top Right) --- */
+        .glass-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(138, 43, 226, 0.8);
+            color: white; border: none; padding: 12px 24px; border-radius: 8px;
+            font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+            transition: 0.3s ease; z-index: 100;
+        }
+        .glass-btn:hover { background: rgba(138, 43, 226, 1); transform: scale(1.05); }
+
+        .glass-btn-small {
+            background: white; color: #4a00e0; border: 2px solid #4a00e0;
+            padding: 8px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .glass-btn-small:hover { background: #4a00e0; color: white; }
+
+        #aboutModal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95); width: 80%; max-width: 900px;
+            max-height: 85vh; overflow-y: auto; border-radius: 15px; padding: 30px;
+            position: relative; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: #333; cursor: pointer; transition: 0.2s; }
+        .close-btn:hover { color: red; }
+
+        /* --- IMAGE GRID & HOVER --- */
+        .image-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        .image-grid img { 
+            width: 100%; height: 100px; object-fit: cover; border-radius: 8px; 
+            border: 1px solid #ddd; cursor: pointer; transition: 0.3s;
+        }
+        .image-grid img:hover { transform: scale(1.05); border: 2px solid #4a00e0; }
+
+        /* --- NEW FULL SCREEN POINT STYLE --- */
+        #fullViewPoints li {
+            font-size: 1.1rem;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #333;
+            display: flex;
+            gap: 10px;
+        }
+        #fullViewPoints li::before {
+            content: "•";
+            color: #4a00e0;
+            font-weight: bold;
+        }
+
+        .details-content ul { line-height: 1.8; background: rgba(138, 43, 226, 0.05); padding: 20px 40px; border-radius: 10px; text-align: left; list-style: none; }
+
+        @media (max-width:600px) { 
+            .hero-text { font-size: 3rem; letter-spacing: 4px; } 
+            .modal-card { padding: 30px 25px; } 
+            .image-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+    <div class="container">
+        <div class="logo-icon">🧠</div>
+        <h1 class="hero-text">NEURO CORE</h1>
+        <p class="sub-text">Empowering Minds Through AI Support</p>
+        
+        <div class="features">
+            <div class="feature-pill" style="cursor:pointer;" onclick="openDetail('Medical AI', 'Our Advanced Medical AI provides personalized health insights, symptom checking, and 24/7 assistance tailored for neurodivergent needs.')">🩺 Medical AI</div>
+            <div class="feature-pill" style="cursor:pointer;" onclick="openDetail('Visual Schedules', 'Easily organize your day with interactive visual boards. Set reminders and simplify daily routines with intuitive icons.')">📅 Visual Schedules</div>
+            <div class="feature-pill" style="cursor:pointer;" onclick="openDetail('6 Disorder Hubs', 'Dedicated spaces for Autism, ADHD, Dyslexia, and more. Get specialized resources and tools for each specific neurotype.')">🧩 6 Disorder Hubs</div>
+            <div class="feature-pill" style="cursor:pointer;" onclick="openDetail('Community', 'Connect with others who understand. A safe, moderated space to share experiences and find support from peers.')">🤝 Community</div>
+        </div>
+
+        <button class="start-btn" onclick="openLoginModal()">Let's Start ➔</button>
+        <button id="aboutWebsiteBtn" class="glass-btn">About Website</button>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay" id="loginModal" onclick="handleOverlayClick(event)">
+        <div class="modal-card" id="modalCard">
+            <h2>Welcome! 👋</h2>
+            <p>Choose how you'd like to continue</p>
+            <div class="login-options">
+                <a href="/register_individual" class="login-option-btn user">
+                    <div class="login-option-icon">👤</div>
+                    <div class="login-option-text">
+                        User Login / Register
+                        <span>Access your personalized hub</span>
+                    </div>
+                </a>
+                <a href="/caregiver_login" class="login-option-btn caregiver">
+                    <div class="login-option-icon">👨‍⚕️</div>
+                    <div class="login-option-text">
+                        Caregiver Login
+                        <span>Monitor &amp; manage your individuals</span>
+                    </div>
+                </a>
+            </div>
+            <button class="modal-close" onclick="closeLoginModal()">✕ Cancel</button>
+        </div>
+    </div>
+
+    <!-- FEATURE DETAIL MODAL -->
+    <div class="modal-overlay" id="detailModal" onclick="handleDetailOverlayClick(event)">
+        <div class="modal-card">
+            <h2 id="detailTitle">Feature</h2>
+            <p id="detailContent" style="margin-top: 20px; line-height: 1.6; color: #2c3e50;"></p>
+            <button class="modal-close" onclick="closeDetailModal()">✕ Close</button>
+        </div>
+    </div>
+
+    <!-- ABOUT WEBSITE MODAL -->
+    <div id="aboutModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModalBtn">&times;</span>
+            <h2 style="color: #4a00e0; text-align: center; margin-bottom: 20px;">Interface Walkthrough</h2>
+            
+            <div class="image-grid">
+                <img src="{{ url_for('static', filename='images/adhd.png') }}" alt="ADHD">
+                <img src="{{ url_for('static', filename='images/autism.png') }}" alt="Autism">
+                <img src="{{ url_for('static', filename='images/calm.png') }}" alt="Calm">
+                <img src="{{ url_for('static', filename='images/caregiver.png') }}" alt="Caregiver">
+                <img src="{{ url_for('static', filename='images/communication.png') }}" alt="Communication">
+                <img src="{{ url_for('static', filename='images/community.png') }}" alt="Community">
+                <img src="{{ url_for('static', filename='images/condition.png') }}" alt="Condition">
+                <img src="{{ url_for('static', filename='images/doctor.png') }}" alt="Doctor">
+                <img src="{{ url_for('static', filename='images/id.png') }}" alt="ID">
+                <img src="{{ url_for('static', filename='images/learning.png') }}" alt="Learning">
+                <img src="{{ url_for('static', filename='images/login.png') }}" alt="Login">
+                <img src="{{ url_for('static', filename='images/learninghub.png') }}" alt="Learning Hub">
+                <img src="{{ url_for('static', filename='images/motor.png') }}" alt="Motor">
+                <img src="{{ url_for('static', filename='images/routine.png') }}" alt="Routine">
+                <img src="{{ url_for('static', filename='images/store.png') }}" alt="store">
+            </div>
+
+            <div style="text-align: center; margin: 20px 0;">
+                <button id="toggleDetailsBtn" class="glass-btn-small">View Project Overview</button>
+            </div>
+
+            <div id="detailsSection" class="details-content" style="display: none;">
+                <h3 style="color: #4a00e0; margin-bottom: 15px;">About This Project:</h3>
+                <ul>
+                   <li>1. This project is a Neuro Care System for individuals with learning disorders.</li>
+                   <li>2. It provides a caregiver dashboard to monitor individuals easily.</li>
+                   <li>3. Caregivers can register and track multiple users in one platform.</li>
+                   <li>4. The system tracks activities like quizzes and AI chat interactions.</li>
+                   <li>5. It helps in analyzing user performance over time.</li>
+                   <li>6. The project uses Flask (Python) for backend development.</li>
+                   <li>7. A database is used to store and manage all user data securely.</li>
+                   <li>8. It includes interactive learning features to improve engagement.</li>
+                   <li>9. Supports personalized care for caregivers.</li>
+                   <li>10. Improves mental health support and progress monitoring.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULL SCREEN IMAGE DETAIL OVERLAY -->
+    <div id="fullImageDetail" style="display:none; position:fixed; inset:0; background:white; z-index:3000; overflow-y:auto; padding:40px;">
+        <button onclick="closeFullView()" style="position:absolute; top:20px; right:30px; font-size:30px; border:none; background:none; cursor:pointer; color:#4a00e0;">✕ Close</button>
+        
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; gap: 40px; align-items: start; flex-wrap: wrap;">
+            <!-- Left Side: Large Image -->
+            <div style="flex: 1; min-width: 300px;">
+                <img id="fullViewImg" src="" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
+            </div>
+            
+            <!-- Right Side: Details -->
+            <div style="flex: 1; min-width: 300px;">
+                <h2 id="fullViewTitle" style="color: #4a00e0; font-size: 2rem; margin-bottom: 20px; border-bottom: 3px solid #f0f0f0; padding-bottom: 10px;">Details</h2>
+                <ul id="fullViewPoints" style="list-style: none; padding: 0;">
+                    <!-- Points added by JS -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- ORIGINAL FUNCTIONS ---
+        function openLoginModal() { document.getElementById('loginModal').classList.add('active'); }
+        function closeLoginModal() { document.getElementById('loginModal').classList.remove('active'); }
+        function handleOverlayClick(e) { if (e.target === document.getElementById('loginModal')) closeLoginModal(); }
+        
+        function openDetail(title, content) {
+            document.getElementById('detailTitle').innerText = title;
+            document.getElementById('detailContent').innerText = content;
+            document.getElementById('detailModal').classList.add('active');
+        }
+        function closeDetailModal() { document.getElementById('detailModal').classList.remove('active'); }
+        function handleDetailOverlayClick(e) { if (e.target.id === 'detailModal') closeDetailModal(); }
+
+        // --- POINTS DATA ---
+      const projectPoints = {
+    0: [
+        "ADHD Focus Hub interface helps users understand attention-related issues",
+        "Includes educational YouTube videos about ADHD awareness",
+        "Provides visual learning for better user engagement",
+        "Doctor Search option is available for professional help",
+        "Interactive questionnaire is used to assess focus level",
+        "Users can select options like Very Often, Sometimes, Rarely",
+        "Simple and clean UI for easy navigation",
+        "Helps in self-evaluation of concentration ability",
+        "Combines learning and assessment in one platform",
+        "Improves awareness about ADHD and mental health"
+    ],
+
+   1: [
+"Autism Learning Hub interface focuses on awareness, support, and growth",
+"It provides educational videos related to autism spectrum disorder",
+"Visual content helps users understand autism in a simple way",
+"A Back to Disorders option is available for easy navigation",
+"Includes awareness videos from trusted sources like YouTube",
+"A quick assessment quiz is provided to test user understanding",
+"Questions help identify strengths and knowledge about autism",
+"Doctor Search option is available for professional guidance",
+"The UI is clean, colorful, and user-friendly",
+"The platform supports learning, self-assessment, and awareness in one place"
+   ],
+2: [
+"Calm Space interface is designed for relaxation and stress reduction",
+"It provides guided breathing exercises for mental calmness",
+"Users are instructed to inhale slowly to control breathing",
+"A visual circle helps users follow breathing rhythm",
+"Simple and minimal UI improves focus and reduces distractions",
+"A back button is available for easy navigation",
+"Soft background design creates a peaceful environment",
+"Play Soft Music option enhances relaxation experience",
+"It helps reduce anxiety and improve concentration",
+"Overall, it supports mental wellness and emotional balance"
+],
+
+    3: [
+"Caregiver Dashboard provides an overview of all registered individuals",
+"Activity Monitor section tracks user activities and progress",
+"Each card displays individual user details and conditions",
+"It shows total activities completed by each user",
+"Quiz performance is tracked using quizzes done count",
+"Users are categorized based on conditions like dyslexia or autism",
+"View Full Activity button allows detailed tracking",
+"The interface supports monitoring multiple individuals at once",
+"Simple card-based UI makes data easy to understand",
+"Overall, it helps caregivers manage and analyze user progress efficiently"
+],
+
+   4: [
+"AI Communication Hub helps users improve communication skills",
+"Sentence Corrector allows users to fix grammar mistakes using AI",
+"Users can type sentences and get corrected output instantly",
+"Audio Support feature helps users understand pronunciation",
+"It improves language learning and sentence formation",
+"Emotion selection feature asks users how they feel",
+"Options like Happy, Sad, Angry, and Anxious are provided",
+"System gives friendly advice based on selected emotions",
+"The UI is interactive and easy to use",
+"Overall, it enhances communication and emotional support"
+],
+
+   5: [
+"NeuroHub dashboard provides a centralized platform for users",
+"Neuro AI Chat allows users to get instant support and guidance",
+"Start Chatting button enables real-time interaction with AI",
+"News Room section provides latest medical research updates",
+"Users can access important health-related news easily",
+"Share Journey feature allows users to post their progress",
+"Users can upload photos and share personal experiences",
+"Live Community Feed shows updates from other users",
+"It encourages community interaction and support",
+"Overall, it builds a supportive environment for users"
+],
+
+   6: [
+"Primary Support Context screen helps identify user support needs",
+"Users can select their specific condition for personalized support",
+"Options include Autism, ADHD, and Intellectual Disability",
+"It also includes Specific Learning Disorder selection",
+"Communication and Motor Disorders are available as options",
+"Selected option is highlighted for clarity",
+"The system uses this input to customize the dashboard",
+"Simple card-based UI makes selection easy",
+"It improves user experience through personalization",
+"Overall, it helps in providing targeted support and services"
+],
+
+   7: [
+"Hospital Assistant helps users find nearby hospitals بسهولة",
+"It includes a search bar to look for specific conditions like autism or ADHD",
+"Users can search hospitals based on their needs",
+"Map integration shows live hospital locations",
+"It displays hospitals near Trichy location",
+"Users can view exact hospital positions using map markers",
+"Open in Maps option helps in navigation",
+"It provides quick access to healthcare services",
+"The UI is simple and easy to use",
+"Overall, it improves accessibility to medical support"
+],
+
+   8: [
+"Cognitive Fuel Hub focuses on learning, assessment, and mental development",
+"It provides educational videos about intellectual disability",
+"Visual content helps users understand concepts easily",
+"It includes awareness videos from reliable sources",
+"An assessment quiz is provided to evaluate learning ability",
+"Users answer questions based on their learning experience",
+"Options like Very Often, Sometimes, and Rarely are given",
+"It helps identify difficulty in learning new skills",
+"Simple and engaging UI improves user interaction",
+"Overall, it supports cognitive development and self-assessment"
+],
+   9: [
+"Learning Disability Support screen provides specialized learning assistance",
+"It includes options like Dyslexia, Dysgraphia, and Dyscalculia",
+"Each option focuses on a specific learning difficulty",
+"Dyslexia supports advanced reading improvement",
+"Dysgraphia provides voice-to-text assistance",
+"Dyscalculia helps with math and number skills",
+"Selected option is highlighted for better user clarity",
+"Resources and Support section offers additional features",
+"It includes Learning Hub, Calm Space, Community, and E-Commerce",
+"Overall, it provides a complete support system for learning disabilities"
+],
+
+    10: [
+"Welcome Back screen allows users to log into the system",
+"Users can enter Email Address or User ID",
+"Password field is provided for secure authentication",
+"Login & Access Website button is used to enter the platform",
+"Simple and clean UI improves user experience",
+"Input fields are clearly labeled for easy understanding",
+"Secure login system ensures user data protection",
+"New users can create an account using the signup option",
+"The design uses soft colors for a professional look",
+"Overall, it provides a safe and user-friendly login process"
+],
+
+  11: [
+"NeuroCore Learning Hub provides modules for different neurological conditions",
+"Tabs include Dyslexia, ADHD, Autism, Dysgraphia, Dyscalculia, and Anxiety",
+"Dyslexia module is selected and highlighted",
+"It provides educational videos about dyslexia",
+"Videos help users understand symptoms and learning strategies",
+"How to Study section gives effective learning techniques",
+"It suggests multisensory learning methods",
+"How to Handle section provides practical support tips",
+"It includes step-by-step guidance for reading and writing tasks",
+"Overall, it supports skill development and better learning strategies"
+],
+
+   12: [
+"Motor Disorder Support Hub provides support for motor-related difficulties",
+"It includes physiotherapy video guides for physical improvement",
+"Videos cover hand coordination exercises",
+"It also includes balance and stability training",
+"Fine motor skills drills are provided for better control",
+"Visual content helps users follow exercises easily",
+"Doctor Search option is available for expert consultation",
+"Motor progress score is displayed for tracking improvement",
+"The UI is simple and focused on activity-based learning",
+"Overall, it helps improve physical coordination and motor skills"
+],
+
+    13: [
+"Daily Routine Schedule helps users manage their everyday tasks",
+"Morning Tasks section provides predefined activity options",
+"Users can select tasks like brushing, bathing, eating, and reading",
+"It allows adding custom tasks using upload option",
+"Schedule table displays tasks with time and status",
+"Users can track whether tasks are completed or pending",
+"Completion time is recorded for each activity",
+"It helps build a structured daily routine",
+"Simple UI makes task management easy for users",
+"Overall, it improves discipline and daily activity tracking"
+],
+
+   14: [
+"NeuroStore provides an online platform to purchase health-related products",
+"It includes products like ADHD syrups, melatonin gummies, and vitamins",
+"Users can search products using the search bar",
+"Each product displays price and details clearly",
+"Add to Cart option allows users to save products",
+"Buy Now option enables quick purchase",
+"Products focus on mental health and wellness support",
+"Grid layout makes browsing easy and organized",
+"It supports convenient online shopping experience",
+"Overall, it provides easy access to supportive healthcare products"
+],
+};
+
+        const aboutModal = document.getElementById("aboutModal");
+        const openAboutBtn = document.getElementById("aboutWebsiteBtn");
+        const closeAboutBtn = document.getElementById("closeModalBtn");
+        const fullViewContainer = document.getElementById('fullImageDetail');
+        const fullViewImg = document.getElementById('fullViewImg');
+        const fullViewPoints = document.getElementById('fullViewPoints');
+        const fullViewTitle = document.getElementById('fullViewTitle');
+        const allScreenshots = document.querySelectorAll('.image-grid img');
+
+        openAboutBtn.addEventListener("click", () => { aboutModal.style.display = "flex"; });
+        closeAboutBtn.addEventListener("click", () => { aboutModal.style.display = "none"; });
+
+        // --- UPDATED CLICK LOGIC ---
+        allScreenshots.forEach((img, index) => {
+            img.addEventListener('click', function() {
+                fullViewContainer.style.display = 'block';
+                fullViewImg.src = this.src;
+                fullViewTitle.innerText = "Details for Screenshot " + (index + 1);
+                
+                fullViewPoints.innerHTML = ""; 
+                const currentPoints = projectPoints[index]; 
+
+                if (currentPoints) {
+                    currentPoints.forEach(pointText => {
+                        let li = document.createElement('li');
+                        li.innerText = pointText;
+                        fullViewPoints.appendChild(li);
+                    });
+                } else {
+                    for(let i=1; i<=10; i++) {
+                        let li = document.createElement('li');
+                        li.innerText = i + ". Innum points update pannala...";
+                        fullViewPoints.appendChild(li);
+                    }
+                }
+                fullViewContainer.scrollTop = 0;
+            });
+        });
+
+        function closeFullView() { fullViewContainer.style.display = 'none'; }
+
+        document.getElementById("toggleDetailsBtn").addEventListener("click", function() {
+            const ds = document.getElementById("detailsSection");
+            if (ds.style.display === "none") {
+                ds.style.display = "block";
+                this.innerText = "Hide Project Overview";
+            } else {
+                ds.style.display = "none";
+                this.innerText = "View Project Overview";
+            }
+        });
+
+        window.onclick = function(event) {
+            if (event.target == aboutModal) aboutModal.style.display = "none";
+            if (event.target == fullViewContainer) closeFullView();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Assistant - Neuro Core</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="cream-bg">
+    <nav class="navbar">
+        <a href="/disorder_selection" class="home-btn">
+    <span>🏠</span> Back to Selection
+</a>
+    </nav>
+
+    <div class="dashboard-container" style="max-width: 1000px; margin: 0 auto; padding: 20px;">
+        <h1 class="main-title">Hospital Assistant 🏥</h1>
+        
+        <div class="search-section" style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+            <input type="text" id="disorderSearch" placeholder="Search: autism, adhd, motor disorder..." style="padding: 15px; width: 60%; border-radius: 12px; border: 1px solid #ddd;">
+            <button class="btn" onclick="searchHospital()" style="padding: 14px 30px; background: #3498db;">Search</button>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3 style="color: #2C3E50; margin-bottom: 10px;">Live Hospitals Near You (Trichy)</h3>
+            <iframe id="mainMap" width="100%" height="350" style="border-radius: 20px; border:none; box-shadow: 0 5px 15px rgba(0,0,0,0.1);" 
+                src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d62703.11649915152!2d78.65171780826955!3d10.815516766436667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1shospitals%20in%20trichy!5e0!3m2!1sen!2sin!4v1710423000000!5m2!1sen!2sin" allowfullscreen="">
+            </iframe>
+        </div>
+
+        <div id="hospitalResults" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; text-align: left;">
+        </div>
+    </div>
+
+    <script>
+       const hospitalData = {
+            "autism": [
+                { name: "Dr. K. Gopinathan", contact: "098424 56789", address: "Thillai Nagar, Trichy" },
+                { name: "Child Development Center", contact: "0431 2701234", address: "Cantonment, Trichy" },
+                { name: "Sensory Reach Hub", contact: "098421 22334", address: "K.K. Nagar, Trichy" },
+                { name: "V-Excel Educational Trust", contact: "044 2495 6373", address: "Chennai Support" },
+                { name: "Little Steps Autism Clinic", contact: "098840 12345", address: "Tennur, Trichy" },
+                { name: "Dr. Vidya's Neuro Care", contact: "094431 88990", address: "Srirangam, Trichy" },
+                { name: "Aarambh Autism Center", contact: "093441 55667", address: "Woraiyur, Trichy" },
+                { name: "Sankalp Special School", contact: "0431 2456778", address: "Anna Nagar, Trichy" },
+                { name: "Dr. Ramakrishnan (MD)", contact: "097890 11223", address: "Thiruverumbur, Trichy" },
+                { name: "Modern Neuro Clinic", contact: "0431 2778899", address: "Main Guard Gate, Trichy" }
+            ],
+            "adhd": [
+                { name: "Dr. S. Meera (Pediatrics)", contact: "094431 12345", address: "Tennur, Trichy" },
+                { name: "Mind Care Clinic", contact: "094425 44556", address: "Thillai Nagar, Trichy" },
+                { name: "Little Hearts Behavioral", contact: "098421 11223", address: "Karur Bye Pass, Trichy" },
+                { name: "Dr. Arvind (Psychiatrist)", contact: "091234 56789", address: "Kantonment, Trichy" },
+                { name: "Focus Rehab Center", contact: "0431 2410000", address: "BHEL Township, Trichy" },
+                { name: "Dr. Preethi's Clinic", contact: "099945 12121", address: "K.K. Nagar, Trichy" },
+                { name: "Behavioral Health Hub", contact: "098765 43210", address: "Woraiyur, Trichy" },
+                { name: "Trichy Neuro Center", contact: "0431 2458899", address: "Puthur, Trichy" },
+                { name: "Kids Care Specialty", contact: "094444 55555", address: "Thillai Nagar, Trichy" },
+                { name: "Dr. Naveen (Neuro)", contact: "098989 77766", address: "Lalgudi, Trichy" }
+            ],
+            "intellectual disability": [
+                { name: "Manam Hospital & Rehab", contact: "0431 2459000", address: "K.K. Nagar, Trichy" },
+                { name: "Spastic Society of Trichy", contact: "0431 2414777", address: "Ramalinga Nagar, Trichy" },
+                { name: "Nirvana Special Care", contact: "096290 33445", address: "Srirangam, Trichy" },
+                { name: "Karuna Rehabilitation", contact: "095000 11122", address: "Manachanallur, Trichy" },
+                { name: "Holy Cross Special School", contact: "0431 2700637", address: "Teppakulam, Trichy" },
+                { name: "Annai Special Center", contact: "098430 77889", address: "Kattur, Trichy" },
+                { name: "Government Rehab Center", contact: "0431 2420690", address: "Cantonment, Trichy" },
+                { name: "Dr. Joseph's Care", contact: "094433 22110", address: "Melapudur, Trichy" },
+                { name: "Sneha Special Education", contact: "099440 33221", address: "Samayapuram, Trichy" },
+                { name: "Global Rehab Hub", contact: "0431 2334455", address: "Crawford, Trichy" }
+            ],
+            "specific learning disability": [
+                { name: "Bright Learning Center", contact: "094431 55667", address: "Tennur, Trichy" },
+                { name: "Dyslexia Support Trichy", contact: "088700 44556", address: "Karur Road, Trichy" },
+                { name: "Skill Builder Academy", contact: "098424 11220", address: "Thillai Nagar, Trichy" },
+                { name: "Reading Readiness Hub", contact: "095667 88990", address: "Woraiyur, Trichy" },
+                { name: "Alpha Remedial Center", contact: "0431 2451122", address: "K.K. Nagar, Trichy" },
+                { name: "Step Up Learning", contact: "098841 22334", address: "Anna Nagar, Trichy" },
+                { name: "Pinnacle Education Center", contact: "094421 99001", address: "Srirangam, Trichy" },
+                { name: "Aspire Dyslexia Clinic", contact: "0431 2700100", address: "Cantonment, Trichy" },
+                { name: "Dr. Murali's Tutors", contact: "097900 11220", address: "Puthur, Trichy" },
+                { name: "Edu-Care Support", contact: "093661 44550", address: "Tiruverumbur, Trichy" }
+            ],
+            "communication disorder": [
+                { name: "Rainbow Speech Therapy", contact: "099945 88776", address: "Woraiyur, Trichy" },
+                { name: "Apollo Speech Clinic", contact: "0431 3307777", address: "Ariyamangalam, Trichy" },
+                { name: "Dr. Soundar (ENT/Speech)", contact: "094431 44556", address: "Thillai Nagar, Trichy" },
+                { name: "Voice Foundation", contact: "098421 77665", address: "Tennur, Trichy" },
+                { name: "Golden Speech Hub", contact: "096655 44332", address: "K.K. Nagar, Trichy" },
+                { name: "Speech & Hearing Care", contact: "0431 2415566", address: "Cantonment, Trichy" },
+                { name: "Dr. Priya (Speech Path)", contact: "098844 55667", address: "Woraiyur, Trichy" },
+                { name: "Language Link Clinic", contact: "091122 33445", address: "Puthur, Trichy" },
+                { name: "Communication Skills Lab", contact: "0431 2770011", address: "Teppakulam, Trichy" },
+                { name: "Hear Well Clinic", contact: "097788 99001", address: "Main Guard Gate, Trichy" }
+            ],
+            "motor disorder": [
+                { name: "Nirvana Physical Rehab", contact: "096290 33445", address: "Srirangam, Trichy" },
+                { name: "Physio First Clinic", contact: "094435 66778", address: "Thillai Nagar, Trichy" },
+                { name: "Active Occupational Hub", contact: "098424 55667", address: "Tennur, Trichy" },
+                { name: "Dr. Vinoth (PT)", contact: "095667 11223", address: "Puthur, Trichy" },
+                { name: "Movement & Motion Hub", contact: "0431 2451234", address: "K.K. Nagar, Trichy" },
+                { name: "Trichy Rehab Specialists", contact: "097766 55443", address: "Cantonment, Trichy" },
+                { name: "Life Motion Clinic", contact: "091223 44556", address: "Woraiyur, Trichy" },
+                { name: "Dr. Ramesh (Neuro-Physio)", contact: "094421 11000", address: "Karur Road, Trichy" },
+                { name: "Health First Rehab", contact: "0431 2334411", address: "Tiruverumbur, Trichy" },
+                { name: "Elite Physio Center", contact: "098840 77112", address: "Srirangam, Trichy" }
+            ]
+        };
+
+        function searchHospital() {
+            let input = document.getElementById('disorderSearch').value.toLowerCase().trim();
+            let resultsDiv = document.getElementById('hospitalResults');
+            resultsDiv.innerHTML = "";
+
+            if (input === "") {
+                resultsDiv.innerHTML = "<p style='color:orange;'>Please type a disorder name!</p>";
+                return;
+            }
+
+            let found = hospitalData[input] || [];
+            
+            if(found.length > 0) {
+                found.forEach(h => {
+                    const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(h.name + " " + h.address)}`;
+                    resultsDiv.innerHTML += `
+                        <div style="background: white; padding: 20px; border-radius: 15px; border-left: 6px solid #3498db; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                            <h3 style="color:#2c3e50; margin-bottom: 5px;">${h.name}</h3>
+                            <p style="margin: 5px 0;"><strong>📞 Contact:</strong> ${h.contact}</p>
+                            <p style="margin: 5px 0;"><strong>📍 Address:</strong> ${h.address}</p>
+                            <button class="btn" onclick="window.open('${mapUrl}', '_blank')" style="margin-top:10px; font-size: 0.8rem; background:#27ae60; cursor:pointer;">Get Location</button>
+                        </div>
+                    `;
+                });
+            } else {
+                resultsDiv.innerHTML = `<div style="grid-column: 1/-1; padding: 20px; background: #fee2e2; border-radius: 10px; color: #b91c1c;">No results for "${input}". Try searching: <b>autism</b>, <b>adhd</b>, <b>motor disorder</b> etc.</div>`;
+            }
+        }
+        
+        // 🎯 ACTIVITY LOGGING FUNCTIONS
+        async function logActivity(activityType, details, score = null, duration = null) {
+            try {
+                // Get current user info or create anonymous user
+                let userResponse = await fetch('/get_current_user');
+                let userData = await userResponse.json();
+                
+                if (userData.error) {
+                    // Create anonymous user if not logged in
+                    const anonymousResponse = await fetch('/create_anonymous_user', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ disorder_type: 'anonymous' })
+                    });
+                    const anonymousData = await anonymousResponse.json();
+                    userData = anonymousData;
+                }
+                
+                // Log the activity
+                const response = await fetch('/log_activity', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        individual_id: userData.individual_id,
+                        activity_type: activityType,
+                        details: details,
+                        score: score,
+                        duration_minutes: duration
+                    })
+                });
+                
+                if (response.ok) {
+                    console.log(`✅ Activity logged: ${activityType} - ${details}`);
+                }
+            } catch (error) {
+                console.error('Activity logging failed:', error);
+            }
+        }
+    </script>
+
+    <!-- Shared Hub Navigation -->
+    <div style="max-width:1100px; margin: 30px auto; padding: 0 20px;">
+        <div style="background:white; border-radius:20px; padding:20px 30px; box-shadow:0 5px 20px rgba(0,0,0,0.07);">
+            <p style="font-size:0.8rem; font-weight:700; color:#95a5a6; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;">🌐 Navigate to</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a href="/disorder_selection" style="text-decoration:none; padding:9px 18px; border-radius:50px; border:2px solid #034f84; color:#034f84; font-weight:600; font-size:0.82rem; font-family:'Poppins',sans-serif; background:white;" onmouseover="this.style.background='#034f84';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='#034f84'">🏠 My Hub</a>
+                <a href="/calm_space" style="text-decoration:none; padding:9px 18px; border-radius:50px; border:2px solid #ffb74d; color:#e65100; font-weight:600; font-size:0.82rem; font-family:'Poppins',sans-serif; background:white;" onmouseover="this.style.background='#ffb74d';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='#e65100'">🧘 Calm Space</a>
+                <a href="/learning_hub" style="text-decoration:none; padding:9px 18px; border-radius:50px; border:2px solid #4facfe; color:#0277bd; font-weight:600; font-size:0.82rem; font-family:'Poppins',sans-serif; background:white;" onmouseover="this.style.background='#4facfe';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='#0277bd'">📚 Learning Hub</a>
+                <a href="/community" style="text-decoration:none; padding:9px 18px; border-radius:50px; border:2px solid #ba68c8; color:#6a1b9a; font-weight:600; font-size:0.82rem; font-family:'Poppins',sans-serif; background:white;" onmouseover="this.style.background='#ba68c8';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='#6a1b9a'">🤝 Community Hub</a>
+                <a href="/ecommerce" style="text-decoration:none; padding:9px 18px; border-radius:50px; border:2px solid #4db6ac; color:#00695c; font-weight:600; font-size:0.82rem; font-family:'Poppins',sans-serif; background:white;" onmouseover="this.style.background='#4db6ac';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='#00695c'">🛍️ E-Commerce</a>
+                <a href="/food_guide" style="text-decoration:none; padding:9px 18px; border-radius:50px; border:2px solid #ff7043; color:#bf360c; font-weight:600; font-size:0.82rem; font-family:'Poppins',sans-serif; background:white;" onmouseover="this.style.background='#ff7043';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='#bf360c'">🍎 Focus Food</a>
+                <a href="/hospital_assistant" style="text-decoration:none; padding:9px 18px; border-radius:50px; border:2px solid #2c3e50; color:#2c3e50; font-weight:600; font-size:0.82rem; font-family:'Poppins',sans-serif; background:white;" onmouseover="this.style.background='#2c3e50';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='#2c3e50'">🩺 Doctor Search</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

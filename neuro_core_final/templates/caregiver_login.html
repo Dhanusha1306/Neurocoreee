@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caregiver Portal - NeuroCore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #034f84 0%, #056db3 50%, #0288d1 100%);
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            padding: 40px 20px; position: relative; overflow-y: auto;
+        }
+        .bg-circle { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.05); }
+        .bg-circle.c1 { width: 400px; height: 400px; top: -150px; right: -100px; }
+        .bg-circle.c2 { width: 300px; height: 300px; bottom: -100px; left: -80px; }
+
+        .container { position: relative; z-index: 10; width: 100%; max-width: 940px; display: flex; gap: 0; border-radius: 30px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.3); }
+
+        /* Left panel */
+        .left-panel {
+            background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+            width: 380px; flex-shrink: 0; padding: 50px 40px; color: white;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .left-panel .icon { font-size: 4rem; margin-bottom: 20px; }
+        .left-panel h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 10px; }
+        .left-panel p { opacity: 0.8; font-size: 0.95rem; line-height: 1.7; margin-bottom: 30px; }
+        .feature-list { list-style: none; }
+        .feature-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.9rem; opacity: 0.9; }
+        .feature-list li span.dot { width: 8px; height: 8px; background: #74d7f7; border-radius: 50%; flex-shrink: 0; }
+
+        /* Right panel */
+        .right-panel { flex: 1; background: white; padding: 50px 45px; }
+        .right-panel h2 { color: #034f84; font-size: 1.5rem; font-weight: 700; margin-bottom: 5px; }
+        .right-panel p.sub { color: #7f8c8d; font-size: 0.85rem; margin-bottom: 30px; }
+
+        /* Tabs */
+        .tabs { display: flex; background: #f1f5f9; border-radius: 12px; padding: 4px; margin-bottom: 25px; }
+        .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; border-radius: 9px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.3s; color: #7f8c8d; }
+        .tab-btn.active { background: white; color: #034f84; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 7px; }
+        .form-group input { width: 100%; padding: 13px 15px; border: 2px solid #e2e8f0; border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 0.9rem; outline: none; transition: 0.3s; }
+        .form-group input:focus { border-color: #034f84; box-shadow: 0 0 0 4px rgba(3,79,132,0.08); }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .error-msg { background: #fef2f2; border: 1px solid #fca5a5; color: #dc2626; padding: 12px 15px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 20px; }
+
+        .submit-btn {
+            width: 100%; padding: 14px; border: none; border-radius: 12px;
+            background: linear-gradient(135deg, #034f84, #056db3); color: white;
+            font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem;
+            cursor: pointer; transition: 0.3s; margin-top: 5px;
+            box-shadow: 0 8px 20px rgba(3,79,132,0.25);
+        }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(3,79,132,0.35); }
+
+        .back-link { text-align: center; margin-top: 20px; }
+        .back-link a { color: #034f84; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+
+        .demo-hint { background: #e8f4ff; border-radius: 10px; padding: 12px 15px; font-size: 0.78rem; color: #0277bd; margin-top: 15px; line-height: 1.6; }
+        .demo-hint strong { display: block; margin-bottom: 3px; }
+
+        @media (max-width: 700px) { .left-panel { display: none; } .container { border-radius: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="bg-circle c1"></div>
+    <div class="bg-circle c2"></div>
+
+    <div class="container">
+        <!-- Left Info Panel -->
+        <div class="left-panel">
+            <div class="icon">👨‍⚕️</div>
+            <h2>Caregiver Portal</h2>
+            <p>Monitor and support individuals with neurological conditions through a comprehensive dashboard.</p>
+            <ul class="feature-list">
+                <li><span class="dot"></span>Track individual progress & activities</li>
+                <li><span class="dot"></span>View quiz scores & engagement data</li>
+                <li><span class="dot"></span>Manage multiple individuals</li>
+                <li><span class="dot"></span>Access detailed activity logs</li>
+            </ul>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="right-panel">
+            <h2>Welcome, Caregiver</h2>
+            <p class="sub">Login or register to access your dashboard</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">🔑 Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">📝 Register</button>
+            </div>
+
+            {% if error %}
+            <div class="error-msg">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <!-- LOGIN -->
+            <div class="panel active" id="panel-login">
+                <form method="POST" action="/caregiver_login">
+                    <div class="form-group">
+                        <label>📧 Email Address</label>
+                        <input type="email" name="email" placeholder="caregiver@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🔐 Password</label>
+                        <input type="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login to Dashboard ➔</button>
+                </form>
+                <div class="demo-hint">
+                    <strong>🧪 Demo Credentials</strong>
+                    Email: caregiver@neurocore.com &nbsp;|&nbsp; Password: password123
+                </div>
+            </div>
+
+            <!-- REGISTER -->
+            <div class="panel" id="panel-register">
+                <form method="POST" action="/caregiver_register">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>👤 Full Name</label>
+                            <input type="text" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>📱 Phone</label>
+                            <input type="tel" name="phone" placeholder="9876543210">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>📧 Email Address</label>
+                        <input type="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🔐 Create Password</label>
+                        <input type="password" name="password" placeholder="Min 6 characters" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Create Caregiver Account ➔</button>
+                </form>
+            </div>
+
+            <div class="back-link">
+                <a href="/">← Back to Home</a>
+                &nbsp;|&nbsp;
+                <a href="/register_individual">User Registration →</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
+            });
+            document.getElementById('panel-login').classList.toggle('active', tab === 'login');
+            document.getElementById('panel-register').classList.toggle('active', tab === 'register');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADHD Focus Hub - NeuroCore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #fffbf0; color: #1e293b; padding-bottom: 80px; }
+
+        .hub-header {
+            background: linear-gradient(135deg, #ffb74d 0%, #ff8f00 100%);
+            padding: 45px 20px; text-align: center; color: white;
+            border-bottom-left-radius: 50px; border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255,143,0,0.35);
+        }
+        .hub-header h1 { font-size: 2.5rem; font-weight: 700; }
+        .hub-header p { margin-top: 8px; opacity: 0.9; font-size: 1rem; }
+
+        .container { max-width: 1100px; margin: auto; padding: 30px 20px; }
+        .back-link { display: inline-flex; align-items: center; gap: 5px; background: white; padding: 10px 20px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.07); text-decoration: none; color: #e65100; font-weight: 600; transition: 0.3s; margin-bottom: 25px; }
+        .back-link:hover { transform: translateX(-5px); }
+
+        .section-title { font-weight: 700; color: #e65100; font-size: 1.4rem; margin: 30px 0 20px; }
+
+        /* Focus Timer */
+        .timer-card {
+            background: white; border-radius: 25px; padding: 40px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07); margin-bottom: 30px;
+            border: 2px solid #ffe0b2;
+        }
+        .timer-display { font-size: 5rem; font-weight: 700; color: #e65100; font-variant-numeric: tabular-nums; margin: 20px 0; }
+        .timer-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .timer-btn { padding: 12px 30px; border-radius: 50px; border: none; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: 0.3s; }
+        .btn-start { background: linear-gradient(135deg, #ffb74d, #ff8f00); color: white; box-shadow: 0 8px 20px rgba(255,143,0,0.3); }
+        .btn-start:hover { transform: scale(1.05); }
+        .btn-reset { background: #f1f5f9; color: #64748b; }
+        .btn-reset:hover { background: #e2e8f0; }
+        .timer-mode-btns { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .mode-btn { padding: 8px 20px; border-radius: 50px; border: 2px solid #ffe0b2; background: white; color: #e65100; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: 0.3s; }
+        .mode-btn.active { background: #ffb74d; color: white; border-color: #ffb74d; }
+
+        /* Videos */
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .video-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.06); }
+        iframe { width: 100%; height: 200px; border: none; }
+
+        /* Quiz */
+        .quiz-container { background: white; padding: 35px; border-radius: 25px; margin-top: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 2px solid #ffe0b2; }
+        .question { font-weight: 600; margin-bottom: 20px; font-size: 1.05rem; color: #e65100; }
+        .options { display: grid; gap: 10px; }
+        .option-btn { padding: 14px; border: 2px solid #f1f5f9; border-radius: 12px; cursor: pointer; transition: 0.3s; background: #fafafa; text-align: left; font-family: inherit; font-size: 0.9rem; }
+        .option-btn:hover { border-color: #ffb74d; background: #fff8e1; transform: translateX(5px); }
+        #scoreView { margin-top: 20px; font-weight: 700; color: #e65100; font-size: 1.4rem; text-align: center; display: none; padding: 25px; background: #fff3e0; border-radius: 15px; }
+
+        /* Hub nav grid */
+        .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-top: 20px; }
+        .hub-btn { background: white; padding: 22px 15px; border-radius: 22px; text-align: center; text-decoration: none; color: #1e293b; font-weight: 600; transition: 0.4s cubic-bezier(0.175,0.885,0.32,1.275); border: 1px solid #f1f5f9; box-shadow: 0 8px 20px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .hub-btn:hover { transform: translateY(-8px); color: #034f84; }
+        .hub-btn .icon { font-size: 2.2rem; }
+    </style>
+</head>
+<body>
+
+<header class="hub-header">
+    <h1>⚡ ADHD Focus Hub</h1>
+    <p>Focus Tools, Timers & Brain-Friendly Learning</p>
+</header>
+
+<div class="container">
+    <a href="/disorder_selection" class="back-link">⬅ Back to Disorders</a>
+
+    <!-- Focus Timer -->
+    <h3 class="section-title">⏱️ Pomodoro Focus Timer</h3>
+    <div class="timer-card">
+        <div class="timer-mode-btns">
+            <button class="mode-btn active" onclick="setMode(25,'Focus')">25 min Focus</button>
+            <button class="mode-btn" onclick="setMode(5,'Short Break')">5 min Break</button>
+            <button class="mode-btn" onclick="setMode(15,'Long Break')">15 min Break</button>
+        </div>
+        <p style="color:#95a5a6; font-size:0.9rem;" id="modeLabel">Focus Time 🎯</p>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-btns">
+            <button class="timer-btn btn-start" id="startBtn" onclick="toggleTimer()">▶ Start</button>
+            <button class="timer-btn btn-reset" onclick="resetTimer()">↺ Reset</button>
+        </div>
+    </div>
+
+    <!-- Videos -->
+    <h3 class="section-title">📽️ ADHD Awareness Videos</h3>
+    <div class="video-grid">
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/2kew2JhKq3Y"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/ouZrZa5pLXk"></iframe></div>
+        <div class="video-card"><iframe src="https://www.youtube.com/embed/cx13a2-unjE"></iframe></div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="quiz-container">
+        <h3 style="color:#e65100; margin-bottom:10px;">🧠 ADHD Awareness Quiz</h3>
+        <p id="questionText" class="question">Loading...</p>
+        <div class="options" id="optionsBox"></div>
+        <div id="scoreView">
+            <h3>🎉 Quiz Complete!</h3>
+            Your Score: <span id="finalScore">0</span> / 10
+        </div>
+    </div>
+
+    <!-- Resources -->
+    <h3 class="section-title">🚀 Resources & Tools</h3>
+    <div class="hub-grid">
+        <a href="/calm_space" class="hub-btn"><span class="icon">🧘</span>Calm Space</a>
+        <a href="/learning_hub" class="hub-btn"><span class="icon">📚</span>Learning Hub</a>
+        <a href="/community" class="hub-btn"><span class="icon">🤝</span>Community</a>
+        <a href="/ecommerce" class="hub-btn"><span class="icon">🛍️</span>E-Commerce</a>
+        <a href="/food_guide" class="hub-btn"><span class="icon">🍎</span>Focus Food</a>
+        <a href="/hospital_assistant" class="hub-btn"><span class="icon">🩺</span>Doctor</a>
+    </div>
+</div>
+
+<script>
+let totalSecs = 25*60, remainSecs = 25*60, timerInterval = null, running = false;
+
+function setMode(mins, label) {
+    resetTimer();
+    totalSecs = mins*60; remainSecs = mins*60;
+    document.getElementById('modeLabel').textContent = label + ' 🎯';
+    updateDisplay();
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+function updateDisplay() {
+    const m = String(Math.floor(remainSecs/60)).padStart(2,'0');
+    const s = String(remainSecs%60).padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = m+':'+s;
+}
+
+function toggleTimer() {
+    const btn = document.getElementById('startBtn');
+    if(!running) {
+        running = true; btn.textContent = '⏸ Pause';
+        timerInterval = setInterval(() => {
+            remainSecs--;
+            updateDisplay();
+            if(remainSecs <= 0) { clearInterval(timerInterval); running = false; btn.textContent = '▶ Start'; alert('Time\'s up! Great work! 🎉'); }
+        }, 1000);
+    } else {
+        running = false; clearInterval(timerInterval); btn.textContent = '▶ Start';
+    }
+}
+
+function resetTimer() {
+    running = false; clearInterval(timerInterval);
+    remainSecs = totalSecs; updateDisplay();
+    document.getElementById('startBtn').textContent = '▶ Start';
+}
+
+// Quiz
+const quizData = [
+    {q:"ADHD stands for:", a:["Attention Deficit Hyperactivity Disorder","Acute Daily Head Disorder","Active Daily High Disorder"], correct:0},
+    {q:"Which is a common ADHD symptom?", a:["Excellent memory","Difficulty sustaining attention","Perfect organization"], correct:1},
+    {q:"ADHD affects which age groups?", a:["Only children","Only adults","Both children and adults"], correct:2},
+    {q:"The Pomodoro technique helps with:", a:["Sleep","Focus and time management","Physical exercise"], correct:1},
+    {q:"Which activity can help manage ADHD symptoms?", a:["Skipping meals","Regular physical exercise","Avoiding sunlight"], correct:1},
+    {q:"ADHD is caused by:", a:["Bad parenting","Watching too much TV","A combination of genetics and brain differences"], correct:2},
+    {q:"Which study strategy helps people with ADHD?", a:["Long study sessions","Breaking work into small chunks","Multitasking"], correct:1},
+    {q:"What does 'hyperactivity' in ADHD often look like in adults?", a:["Running in circles","Restlessness and inner fidgeting","Sleeping a lot"], correct:1},
+    {q:"Music can help ADHD by:", a:["Distracting completely","Providing rhythmic background focus","Making things worse"], correct:1},
+    {q:"ADHD brains often have strength in:", a:["Rigid thinking","Creativity and hyperfocus","Memory only"], correct:1},
+];
+let curQ = 0, score = 0;
+function loadQuiz() {
+    if(curQ < quizData.length) {
+        const d = quizData[curQ];
+        document.getElementById('questionText').textContent = `Q${curQ+1}: ${d.q}`;
+        document.getElementById('optionsBox').innerHTML = d.a.map((opt,i) =>
+            `<button class="option-btn" onclick="checkAns(${i})">${opt}</button>`
+        ).join('');
+    } else {
+        document.getElementById('questionText').style.display='none';
+        document.getElementById('optionsBox').style.display='none';
+        document.getElementById('scoreView').style.display='block';
+        document.getElementById('finalScore').textContent = score;
+    }
+}
+function checkAns(idx) {
+    if(idx === quizData[curQ].correct) score++;
+    curQ++; loadQuiz();
+}
+loadQuiz();
+</script>
+</body>
+</html>

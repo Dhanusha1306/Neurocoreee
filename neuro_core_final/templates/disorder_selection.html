@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Hub - NeuroCore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfcf6 0%, #e0f2f1 100%);
+            min-height: 100vh; padding: 30px 20px;
+        }
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 960px; margin: 0 auto 30px; flex-wrap: wrap; gap: 15px;
+        }
+        .brand { font-size: 1.3rem; font-weight: 700; color: #034f84; }
+        .brand span { font-size: 1.5rem; }
+        .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .top-btn {
+            padding: 10px 20px; border-radius: 50px; border: 2px solid #034f84;
+            color: #034f84; background: white; font-family: 'Poppins', sans-serif;
+            font-weight: 600; font-size: 0.85rem; cursor: pointer; text-decoration: none;
+            transition: 0.3s; display: flex; align-items: center; gap: 6px;
+        }
+        .top-btn:hover { background: #034f84; color: white; transform: translateY(-2px); }
+        .top-btn.schedule { background: #034f84; color: white; }
+        .top-btn.schedule:hover { background: #02365a; }
+
+        .disorder-container {
+            background: white; width: 100%; max-width: 960px; margin: 0 auto;
+            padding: 45px 60px; border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            animation: slideIn 0.7s ease-out;
+        }
+
+        h1.main-title { font-weight: 700; font-size: 1.8rem; color: #1a1a1a; margin-bottom: 8px; text-align: center; }
+        p.subtitle { color: #7f8c8d; margin-bottom: 40px; text-align: center; font-size: 0.95rem; }
+
+        h3.section-title {
+            font-weight: 700; font-size: 1rem; color: #2c3e50; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 8px; justify-content: center;
+        }
+
+        .disorder-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px; margin-bottom: 40px;
+        }
+
+        .disorder-card {
+            border: 2px solid #ecf0f1; border-radius: 22px;
+            padding: 22px 20px; cursor: pointer; transition: 0.35s ease;
+            display: flex; align-items: center; gap: 15px;
+            background: white; text-decoration: none; color: inherit;
+        }
+        .disorder-card:hover {
+            border-color: var(--clr); background: var(--bg);
+            transform: translateY(-5px); box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .icon { font-size: 2.2rem; transition: 0.3s; }
+        .disorder-card:hover .icon { transform: scale(1.15); }
+
+        .disorder-info h4 { font-weight: 700; color: #1a1a1a; margin-bottom: 3px; font-size: 1rem; }
+        .disorder-info p { font-size: 0.75rem; color: #7f8c8d; line-height: 1.4; }
+
+        /* Bottom nav section inside disorder selection */
+        .hub-section { border-top: 2px solid #f1f5f9; padding-top: 35px; }
+        .hub-section h3 { font-weight: 700; color: #034f84; margin-bottom: 20px; text-align: center; font-size: 1rem; }
+        .hub-nav-grid {
+            display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+        }
+        .hub-nav-btn {
+            display: flex; align-items: center; gap: 8px; padding: 12px 20px;
+            border-radius: 50px; border: 2px solid; background: white;
+            font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.85rem;
+            cursor: pointer; text-decoration: none; transition: 0.3s;
+        }
+        .hub-nav-btn:hover { color: white; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .hn-calm { border-color: #ffb74d; color: #e65100; }
+        .hn-calm:hover { background: #ffb74d; }
+        .hn-learning { border-color: #4facfe; color: #0277bd; }
+        .hn-learning:hover { background: #4facfe; }
+        .hn-community { border-color: #ba68c8; color: #6a1b9a; }
+        .hn-community:hover { background: #ba68c8; }
+        .hn-ecommerce { border-color: #4db6ac; color: #00695c; }
+        .hn-ecommerce:hover { background: #4db6ac; }
+        .hn-food { border-color: #ff7043; color: #bf360c; }
+        .hn-food:hover { background: #ff7043; }
+        .hn-doctor { border-color: #034f84; color: #034f84; }
+        .hn-doctor:hover { background: #034f84; }
+
+        @keyframes slideIn { from { transform: translateY(25px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        @media (max-width: 640px) {
+            .disorder-container { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="brand"><span>🧠</span> NeuroCore</div>
+    <div class="top-actions">
+        <a href="/visual_schedule" class="top-btn schedule">📅 Visual Schedule</a>
+        <a href="/hospital_assistant" class="top-btn">🩺 Doctor Search</a>
+        <a href="/" class="top-btn">🏠 Home</a>
+    </div>
+</div>
+
+<div class="disorder-container">
+    <h1 class="main-title">Choose Your Hub</h1>
+    <p class="subtitle">Select your primary condition to access your personalized resources</p>
+
+    <h3 class="section-title">🧬 6 Condition Hubs</h3>
+
+    <div class="disorder-grid">
+        <a class="disorder-card" href="/autism_hub"
+           style="--clr:#4db6ac; --bg:rgba(77,182,172,0.04); --shadow:rgba(77,182,172,0.2);">
+            <div class="icon">🧩</div>
+            <div class="disorder-info">
+                <h4>Autism Spectrum</h4>
+                <p>Visual aids, social stories, sensory tools</p>
+            </div>
+        </a>
+
+        <a class="disorder-card" href="/adhd_hub"
+           style="--clr:#ffb74d; --bg:rgba(255,183,77,0.04); --shadow:rgba(255,183,77,0.25);">
+            <div class="icon">⚡</div>
+            <div class="disorder-info">
+                <h4>ADHD Focus Hub</h4>
+                <p>Focus timers, routine builders, brain breaks</p>
+            </div>
+        </a>
+
+        <a class="disorder-card" href="/intellectual_disability_hub"
+   style="--clr:#64b5f6; --bg:rgba(100,181,246,0.04); --shadow:rgba(100,181,246,0.2);">
+    <div class="icon">🧠</div>
+    <div class="disorder-info">
+        <h4>Intellectual Disability</h4>
+        <p>Life skills, simple learning activities</p>
+    </div>
+</a>
+
+        <a class="disorder-card" href="/learning_disability"
+           style="--clr:#ba68c8; --bg:rgba(186,104,200,0.04); --shadow:rgba(186,104,200,0.2);">
+            <div class="icon">📖</div>
+            <div class="disorder-info">
+                <h4>Specific Learning Disability</h4>
+                <p>Dyslexia, dysgraphia, dyscalculia support</p>
+            </div>
+        </a>
+
+        <a class="disorder-card" href="/communication_disorder"
+           style="--clr:#f06292; --bg:rgba(240,98,146,0.04); --shadow:rgba(240,98,146,0.2);">
+            <div class="icon">🗣️</div>
+            <div class="disorder-info">
+                <h4>Communication Disorder</h4>
+                <p>AAC tools, speech exercises, language support</p>
+            </div>
+        </a>
+
+        <a class="disorder-card" href="/motor_disorder"
+           style="--clr:#66bb6a; --bg:rgba(102,187,106,0.04); --shadow:rgba(102,187,106,0.2);">
+            <div class="icon">🤲</div>
+            <div class="disorder-info">
+                <h4>Motor Disorder</h4>
+                <p>Fine/gross motor exercises, adaptive tools</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Hub Navigation Section -->
+    <div class="hub-section">
+        <h3>🌐 Explore Other Hubs</h3>
+        <div class="hub-nav-grid">
+            <a href="/calm_space" class="hub-nav-btn hn-calm">🧘 Calm Space</a>
+            <a href="/learning_hub" class="hub-nav-btn hn-learning">📚 Learning Hub</a>
+            <a href="/community" class="hub-nav-btn hn-community">🤝 Community Hub</a>
+            <a href="/ecommerce" class="hub-nav-btn hn-ecommerce">🛍️ E-Commerce</a>
+            <a href="/food_guide" class="hub-nav-btn hn-food">🍎 Focus Food</a>
+            <a href="/hospital_assistant" class="hub-nav-btn hn-doctor">🩺 Doctor Search</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

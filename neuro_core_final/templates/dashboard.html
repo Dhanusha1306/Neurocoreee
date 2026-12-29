@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Neuro Core - Dashboard</title>
+    <style>
+        /* 🎨 Existing Cards Layout */
+        .selection-container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            flex-wrap: wrap;
+            margin: 40px 0; 
+        }
+        
+        /* ✨ Card Styling */
+        .card { 
+            background: white; padding: 30px; border-radius: 25px; width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer;
+            text-align: center; border: 1px solid #f0f0f0;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card:hover { transform: translateY(-10px); border-color: #3498db; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        
+        .icon-box { font-size: 3.5rem; margin-bottom: 15px; }
+        
+        /* 🔘 Activity & General Buttons */
+        .btn, .activity-btn { 
+            background: #2c3e50; color: white; border: none; padding: 12px 30px; 
+            border-radius: 15px; cursor: pointer; font-weight: 600; margin-top: 15px;
+            width: 100%; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .activity-btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+        /* 🚀 Activity Hub Area (Initially Hidden) */
+        #activityTools { display: none; width: 100%; margin-top: 50px; text-align: center; }
+        .back-btn { background: #7f8c8d; color: white; padding: 8px 20px; border-radius: 20px; cursor: pointer; border: none; font-weight: 600; margin-bottom: 20px; }
+        .back-btn:hover { background: #34495e; }
+
+    </style>
+</head>
+<body class="cream-bg">
+
+    <nav style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn" style="padding: 8px 20px; width: auto; border-radius: 20px;" onclick="location.href='/'">🏠 Home</button>
+    </nav>
+
+    <div class="dashboard-container" style="max-width: 1200px; margin: auto; padding: 20px;">
+        
+        <div id="mainDashboardView">
+            <h2 style="text-align: center; margin-bottom: 20px; font-size: 2.2rem; color: #2c3e50;">Welcome to your Dashboard</h2>
+
+            <div class="selection-container">
+                
+                <div class="card" onclick="location.href='/visual_schedule'">
+                    <div class="icon-box">📅</div>
+                    <h3>Visual Schedule</h3>
+                    <p style="color: #7f8c8d; font-size: 0.9rem;">Interactive routine board for better time management.</p>
+                    <button class="activity-btn" style="background: #2c3e50;">Open Board</button>
+                </div>
+
+                <div class="card" onclick="location.href='/learning_disability'">
+                    <div class="icon-box">🧠</div>
+                    <h3>Learning Support</h3>
+                    <p style="color: #7f8c8d; font-size: 0.9rem;">Tools for Dyslexia, Dysgraphia, and Math assistance.</p>
+                    <button class="activity-btn" style="background: #9b59b6;">Open Tools</button>
+                </div>
+
+                <div class="card" onclick="openActivityTools()">
+                    <div class="icon-box">🎮</div>
+                    <h3>Activity Module</h3>
+                    <p style="color: #7f8c8d; font-size: 0.9rem;">Specialized exercises for physical and verbal skills.</p>
+                    <button class="activity-btn" style="background: #27ae60;">Open Activities</button>
+                </div>
+
+            </div>
+
+            <hr style="border: 0.5px solid #eee; margin: 50px 0;">
+
+            <h1 class="main-title" style="font-size: 2rem; text-align: center;">Today's Task</h1>
+            
+            <div class="progress-container" style="background: white; padding: 20px; border-radius: 20px; margin-bottom: 30px;">
+                <p style="text-align: center; font-weight: 600;">Overall Completion: <span id="percent-text">0%</span></p>
+                <div class="progress-bar" style="background: #eee; height: 10px; border-radius: 10px; margin-top: 10px; overflow: hidden;">
+                    <div id="progress-fill" style="width: 0%; height: 100%; background: #27ae60; transition: 0.5s;"></div>
+                </div>
+            </div>
+
+            <div class="task-list">
+                {% for task in tasks %}
+                <div class="task-card" style="background: white; padding: 20px; border-radius: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.02);">
+                    <span style="font-size: 1.1rem; font-weight: 500;">{{ task.name }}</span>
+                    <button class="task-btn" style="background: #3498db; color: white; border: none; padding: 8px 20px; border-radius: 10px; cursor: pointer;" onclick="completeTask(this)">Mark Done</button>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="quick-access" style="margin-top: 50px;">
+                <h3 style="margin-bottom: 20px;">Quick Access Tools</h3>
+                <div class="quick-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                    <button class="q-btn" style="padding: 15px; border-radius: 12px; border: 1px solid #ddd; background: white; cursor: pointer;" onclick="location.href='/learning_hub'">Learning Hub</button>
+                    <button class="q-btn" style="padding: 15px; border-radius: 12px; border: 1px solid #ddd; background: white; cursor: pointer;" onclick="location.href='/calm_space'">Calm Space</button>
+                    <button class="q-btn" style="padding: 15px; border-radius: 12px; border: 1px solid #ddd; background: white; cursor: pointer;" onclick="location.href='/community_hub'">Community Hub</button>
+                    <button class="q-btn" style="padding: 15px; border-radius: 12px; border: 1px solid #ddd; background: white; cursor: pointer;" onclick="location.href='/ecommerce'">E-Commerce</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityTools">
+            <button class="back-btn" onclick="backToDashboard()">⬅️ Back to Dashboard</button>
+            <h1 style="color: #2c3e50; margin-bottom: 30px;">Activity Hub</h1>
+
+            <div class="selection-container" style="display: flex; gap: 30px; justify-content: center;">
+                
+                <div class="card" onclick="location.href='/motor_disorder'">
+                    <div class="icon-box">🏃‍♂️</div>
+                    <h3>Motor Disorder</h3>
+                    <p style="color: #7f8c8d; font-size: 0.9rem; margin-bottom: 10px;">Specialized physical exercises to improve coordination and strength.</p>
+                    <p style="font-size: 0.85rem; color: #34495e;">Includes balance training, fine motor skills, and strengthening drills.</p>
+                    <button class="activity-btn" style="background: #e67e22;">Open Tools</button>
+                </div>
+                
+                <div class="card" onclick="location.href='/communication_disorder'">
+                    <div class="icon-box">🗣️</div>
+                    <h3>Communication</h3>
+                    <p style="color: #7f8c8d; font-size: 0.9rem; margin-bottom: 10px;">Exercises for speech support and improved verbal expression.</p>
+                    <p style="font-size: 0.85rem; color: #34495e;">Includes articulation games, sentence building, and vocabulary tools.</p>
+                    <button class="activity-btn" style="background: #27ae60;">Open Tools</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 🔄 Hub Navigation Toggle Logic
+        function openActivityTools() {
+            document.getElementById('mainDashboardView').style.display = 'none';
+            document.getElementById('activityTools').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function backToDashboard() {
+            document.getElementById('mainDashboardView').style.display = 'block';
+            document.getElementById('activityTools').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        // 📈 Existing Task & Progress Logic
+        let completed = 0;
+        let total = {{ tasks|length if tasks else 0 }};
+        
+        function completeTask(btn) {
+            if(!btn.classList.contains('done')) {
+                btn.classList.add('done');
+                btn.style.background = "#27ae60";
+                btn.innerText = "Completed ✅";
+                completed++;
+                let percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+                document.getElementById('progress-fill').style.width = percent + "%";
+                document.getElementById('percent-text').innerText = percent + "%";
+            }
+        }
+    </script>
+</body>
+</html>
